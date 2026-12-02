@@ -1,0 +1,14 @@
+:root {
+    --background-color: rgb(11, 19, 30);
+    --surface-color: rgb(20, 33, 49);
+    --surface-active: rgb(29, 48, 68);
+    --input-color: rgb(14, 25, 38);
+
+    --text-primary: rgb(255, 255, 255);
+    --text-secondary: rgb(180, 195, 210);
+
+    --border-color: rgb(48, 70, 94);
+
+    --accent-color: rgb(255, 53, 59);
+    --accent-hover: rgb(217, 43, 49);
+}
