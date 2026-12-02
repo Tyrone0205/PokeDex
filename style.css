@@ -222,3 +222,25 @@ main {
     font-size: 18px;
     color: var(--text-secondary);
 }
+
+/* Pokémon-Section */
+.pokemon-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+#search-feedback {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+#search-feedback:empty {
+    display: none;
+}
+
+#load-more-button {
+    min-width: 192px;
+}
+
