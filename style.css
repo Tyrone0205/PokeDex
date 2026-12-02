@@ -35,3 +35,10 @@
     --content-width: 1440px;
     --border-radius: 12px;
 }
+
+/* Globale Einstellungen und CSS-Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
