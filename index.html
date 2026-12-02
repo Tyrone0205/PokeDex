@@ -22,6 +22,35 @@
     <script src="./script.js" defer></script>
 </head>
 <body>
-    
+     <header>
+        <div class="content-container header-content">
+
+            <a class="header-logo" href="./index.html">
+                <img src="./assets/icons/pokeball.svg" alt="">
+                <h1>Pokédex</h1>
+            </a>
+
+            <form id="search-form" class="search-form" role="search">
+                <input
+                    type="search"
+                    id="search-input"
+                    data-id="search-input"
+                    placeholder="Search Pokémon..."
+                    aria-label="Search Pokémon"
+                    minlength="3"
+                    required>
+
+                <button
+                    type="submit"
+                    id="search-button"
+                    data-id="search-button"
+                    aria-label="Search Pokémon"
+                    disabled>
+                    Search
+                </button>
+            </form>
+            
+        </div>
+    </header>
 </body>
 </html>
