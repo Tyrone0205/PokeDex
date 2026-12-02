@@ -192,3 +192,15 @@ header {
 #load-more-button:not(:disabled):active {
     transform: translateY(0);
 }
+
+/* Main */
+main {
+    flex: 1;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding-block: 48px;
+}
