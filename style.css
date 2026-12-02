@@ -103,3 +103,66 @@ img {
     margin-inline: auto;
     padding-inline: 32px;
 }
+
+/* Header */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-content {
+    min-height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.header-logo > img {
+    width: 48px;
+    height: 48px;
+}
+
+.header-logo > h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+
+/* Suchleiste */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 448px;
+}
+
+.search-form > input {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding-inline: 16px;
+    background-color: var(--input-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: border-color 200ms;
+}
+
+.search-form > input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-form > input:focus {
+    border-color: var(--accent-color);
+}
