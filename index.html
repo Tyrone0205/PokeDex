@@ -49,8 +49,51 @@
                     Search
                 </button>
             </form>
-            
+
         </div>
     </header>
+
+    <main data-id="content">
+        <div class="content-container main-content">
+
+            <section class="intro-section">
+                <h2>Discover Pokémon</h2>
+                <p>Explore the world of Pokémon.</p>
+            </section>
+
+            <section class="pokemon-section" aria-label="Pokémon collection">
+
+                <ul id="pokemon-list" class="pokemon-list">
+                    <!-- Pokémon cards are rendered here -->
+                </ul>
+
+                <div id="search-feedback" aria-live="polite">
+                    <!-- Search feedback is rendered here -->
+                </div>
+
+                <div id="loading-screen" class="loading-screen"
+                     role="status" hidden>
+
+                    <img
+                        src="./assets/icons/pokeball.svg"
+                        class="loading-icon"
+                        alt="">
+
+                    <p>Loading Pokémon...</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="load-more-button"
+                    data-id="load-more-button"
+                    aria-label="Load more Pokémon"
+                    disabled>
+                    Load More
+                </button>
+
+            </section>
+
+        </div>
+    </main>
 </body>
 </html>
