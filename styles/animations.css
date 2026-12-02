@@ -1,0 +1,15 @@
+/* Loading-Screen */
+.loading-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 32px;
+}
+
+.loading-icon {
+    width: 64px;
+    height: 64px;
+    animation: spin 1s linear infinite;
+}
