@@ -259,6 +259,19 @@ footer {
     color: var(--text-secondary);
 }
 
+.copyright {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.copyright > img {
+    width: 20px;
+    height: 20px;
+}
+
 .footer-content a {
     color: var(--text-primary);
     transition: color 200ms;
