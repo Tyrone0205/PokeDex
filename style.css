@@ -166,3 +166,29 @@ header {
 .search-form > input:focus {
     border-color: var(--accent-color);
 }
+
+/* Globale Button-Styles */
+#search-button,
+#load-more-button {
+    min-height: 48px;
+    padding: 12px 24px;
+    background-color: var(--accent-color);
+    color: var(--background-color);
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 700;
+    transition: background-color 200ms,
+                transform 200ms,
+                opacity 200ms;
+}
+
+#search-button:not(:disabled):hover,
+#load-more-button:not(:disabled):hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+#search-button:not(:disabled):active,
+#load-more-button:not(:disabled):active {
+    transform: translateY(0);
+}
