@@ -25,7 +25,7 @@
     }
 }
 
-/* Accessibility */
+/* Accessibility-Styling*/
 @media (prefers-reduced-motion: reduce) {
     .loading-icon {
         animation: none;
