@@ -11,4 +11,27 @@
 
     --accent-color: rgb(255, 53, 59);
     --accent-hover: rgb(217, 43, 49);
+
+    /* Pokémon Types */
+    --type-normal: rgb(119, 119, 106);
+    --type-fire: rgb(188, 80, 44);
+    --type-water: rgb(52, 108, 176);
+    --type-electric: rgb(217, 181, 46);
+    --type-grass: rgb(67, 131, 74);
+    --type-ice: rgb(101, 185, 190);
+    --type-fighting: rgb(166, 61, 55);
+    --type-poison: rgb(134, 72, 161);
+    --type-ground: rgb(182, 154, 86);
+    --type-flying: rgb(131, 123, 193);
+    --type-psychic: rgb(193, 74, 119);
+    --type-bug: rgb(120, 139, 50);
+    --type-rock: rgb(151, 131, 62);
+    --type-ghost: rgb(103, 85, 139);
+    --type-dragon: rgb(102, 71, 189);
+    --type-dark: rgb(83, 71, 64);
+    --type-steel: rgb(133, 140, 156);
+    --type-fairy: rgb(198, 129, 165);
+
+    --content-width: 1440px;
+    --border-radius: 12px;
 }
