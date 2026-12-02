@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,7 @@
 
     <link rel="icon" href="./assets/icons/pokeball.svg" type="image/svg">
 
-     <!-- Stylesheets -->
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="./styles/style.css">
     <link rel="stylesheet" href="./styles/cards.css">
     <link rel="stylesheet" href="./styles/dialog.css">
@@ -21,8 +22,9 @@
     <script src="./scripts/search.js" defer></script>
     <script src="./script.js" defer></script>
 </head>
+
 <body>
-     <header>
+    <header>
         <div class="content-container header-content">
 
             <a class="header-logo" href="./index.html">
@@ -31,21 +33,10 @@
             </a>
 
             <form id="search-form" class="search-form" role="search">
-                <input
-                    type="search"
-                    id="search-input"
-                    data-id="search-input"
-                    placeholder="Search Pokémon..."
-                    aria-label="Search Pokémon"
-                    minlength="3"
-                    required>
+                <input type="search" id="search-input" data-id="search-input" placeholder="Search Pokémon..."
+                    aria-label="Search Pokémon" minlength="3" required>
 
-                <button
-                    type="submit"
-                    id="search-button"
-                    data-id="search-button"
-                    aria-label="Search Pokémon"
-                    disabled>
+                <button type="submit" id="search-button" data-id="search-button" aria-label="Search Pokémon" disabled>
                     Search
                 </button>
             </form>
@@ -71,22 +62,14 @@
                     <!-- Search feedback is rendered here -->
                 </div>
 
-                <div id="loading-screen" class="loading-screen"
-                     role="status" hidden>
+                <div id="loading-screen" class="loading-screen" role="status" hidden>
 
-                    <img
-                        src="./assets/icons/pokeball.svg"
-                        class="loading-icon"
-                        alt="">
+                    <img src="./assets/icons/pokeball.svg" class="loading-icon" alt="">
 
                     <p>Loading Pokémon...</p>
                 </div>
 
-                <button
-                    type="button"
-                    id="load-more-button"
-                    data-id="load-more-button"
-                    aria-label="Load more Pokémon"
+                <button type="button" id="load-more-button" data-id="load-more-button" aria-label="Load more Pokémon"
                     disabled>
                     Load More
                 </button>
@@ -96,16 +79,29 @@
         </div>
     </main>
 
-    <dialog
-        id="pokemon-dialog"
-        class="pokemon-dialog"
-        data-id="dialog"
-        aria-label="Pokémon details">
+    <dialog id="pokemon-dialog" class="pokemon-dialog" data-id="dialog" aria-label="Pokémon details">
 
         <div id="dialog-content" class="dialog-content">
             <!-- Pokémon details are rendered here -->
         </div>
 
     </dialog>
+
+    <footer>
+        <div class="content-container footer-content">
+            <p> 
+                <img src="./assets/icons/copyright.svg" alt=""> 
+                2026 Pokédex
+            </p>
+
+            <p>
+                Powered by
+                <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">
+                    PokéAPI
+                </a>
+            </p>
+        </div>
+    </footer>
 </body>
+
 </html>
