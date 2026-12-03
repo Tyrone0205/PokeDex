@@ -1,0 +1,33 @@
+/* Loading-Screen */
+.loading-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 32px;
+}
+
+.loading-icon {
+    width: 64px;
+    height: 64px;
+    animation: spin 1s linear infinite;
+}
+
+/* Pokéball-Animation */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Accessibility-Styling*/
+@media (prefers-reduced-motion: reduce) {
+    .loading-icon {
+        animation: none;
+    }
+}
