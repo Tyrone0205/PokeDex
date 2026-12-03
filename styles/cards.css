@@ -48,3 +48,62 @@
 .pokemon-card:active {
     transform: translateY(0);
 }
+
+/* Pokémon-ID */
+.pokemon-id {
+    align-self: flex-end;
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* Pokémon-Name */
+.pokemon-name {
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: capitalize;
+    overflow-wrap: anywhere;
+}
+
+
+/* Karten-Inhalt */
+.pokemon-card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+
+/* Pokémon-Bild */
+.pokemon-card-content > img {
+    width: 48%;
+    max-width: 130px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.25));
+}
+
+
+/* Pokémon-Typen */
+.pokemon-types {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pokemon-type {
+    padding: 5px 12px;
+    font-size: 16px;
+    text-transform: capitalize;
+    overflow-wrap: anywhere;
+
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+}
