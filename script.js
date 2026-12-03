@@ -27,3 +27,7 @@ async function loadPokemonBatch() {
     offset += batch.pokemons.length;
     hasMore = batch.hasMore;
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    init();
+});
