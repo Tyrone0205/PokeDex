@@ -48,3 +48,23 @@
         text-align: center;
     }
 }
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .pokemon-list {
+        gap: 16px;
+    }
+
+    .pokemon-list > li {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+    .pokemon-card {
+        padding: 16px;
+    }
+
+    .pokemon-name {
+        font-size: 20px;
+    }
+}
