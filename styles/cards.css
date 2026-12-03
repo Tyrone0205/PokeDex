@@ -107,3 +107,76 @@
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 20px;
 }
+
+/* Dynamische Pokémon-Typenfarben */
+[data-type="normal"] {
+    --card-color: var(--type-normal);
+}
+
+[data-type="fire"] {
+    --card-color: var(--type-fire);
+}
+
+[data-type="water"] {
+    --card-color: var(--type-water);
+}
+
+[data-type="electric"] {
+    --card-color: var(--type-electric);
+}
+
+[data-type="grass"] {
+    --card-color: var(--type-grass);
+}
+
+[data-type="ice"] {
+    --card-color: var(--type-ice);
+}
+
+[data-type="fighting"] {
+    --card-color: var(--type-fighting);
+}
+
+[data-type="poison"] {
+    --card-color: var(--type-poison);
+}
+
+[data-type="ground"] {
+    --card-color: var(--type-ground);
+}
+
+[data-type="flying"] {
+    --card-color: var(--type-flying);
+}
+
+[data-type="psychic"] {
+    --card-color: var(--type-psychic);
+}
+
+[data-type="bug"] {
+    --card-color: var(--type-bug);
+}
+
+[data-type="rock"] {
+    --card-color: var(--type-rock);
+}
+
+[data-type="ghost"] {
+    --card-color: var(--type-ghost);
+}
+
+[data-type="dragon"] {
+    --card-color: var(--type-dragon);
+}
+
+[data-type="dark"] {
+    --card-color: var(--type-dark);
+}
+
+[data-type="steel"] {
+    --card-color: var(--type-steel);
+}
+
+[data-type="fairy"] {
+    --card-color: var(--type-fairy);
+}
