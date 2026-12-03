@@ -4,6 +4,7 @@ let offset = 0;
 let hasMore = true;
 
 const loadingScreenRef = document.getElementById('loading-screen');
+const pokemonListRef = document.getElementById('pokemon-list');
 
 // Initialisiert den Pokédex.
 async function init() {
@@ -11,7 +12,7 @@ async function init() {
 
     try {
         await loadPokemonBatch();
-        console.log(pokemons);
+        renderPokemonCards();
     } catch (error) {
         console.error(error);
     } finally {
@@ -19,15 +20,31 @@ async function init() {
     }
 }
 
-// Lädt weitere Pokémon und speichert diese im Array.
+// Lädt weitere Pokémon und speichert diese im globalen Array.
 async function loadPokemonBatch() {
     const batch = await fetchPokemonBatch(offset);
 
     pokemons.push(...batch.pokemons);
+
+    // Erhöht den Offset um die Anzahl der neu geladenen Pokémon,
+    // damit diese bei der nächsten API-Abfrage übersprungen werden.
     offset += batch.pokemons.length;
+
+    // Aktualisiert den Zustand, ob weitere Pokémon verfügbar sind.
     hasMore = batch.hasMore;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    init();
-});
+
+// Rendert alle übergebenen Pokémon mithilfe der HTML-Templates.
+function renderPokemonCards(pokemonCollection = pokemons) {
+    let cardsHtml = '';
+
+    for (const pokemon of pokemonCollection) {
+        cardsHtml += getPokemonCardTemplate(pokemon);
+    }
+
+    pokemonListRef.innerHTML = cardsHtml;
+}
+
+// Initialisiert den Pokédex, sobald der DOM vollständig aufgebaut ist.
+document.addEventListener('DOMContentLoaded', init);
