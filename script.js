@@ -2,9 +2,12 @@ const pokemons = [];
 
 let offset = 0;
 let hasMore = true;
+let isLoading = false;
 
 const loadingScreenRef = document.getElementById('loading-screen');
 const pokemonListRef = document.getElementById('pokemon-list');
+const loadMoreButtonRef = document.getElementById('load-more-button');
+const searchFeedbackRef = document.getElementById('search-feedback');
 
 // Initialisiert den Pokédex.
 async function init() {
