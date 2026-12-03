@@ -18,3 +18,19 @@ function getPokemonTypesTemplate(pokemon) {
 
     return typesHtml;
 }
+
+// Erstellt das HTML-Template einer einzelnen Pokémon-Karte.
+function getPokemonCardTemplate(pokemon) {
+    return /*html*/`
+        <li>
+            <button type="button" class="pokemon-card" data-id="card"
+                data-pokemon-id="${pokemon.id}" data-type="${pokemon.types[0].type.name}" aria-label="View ${pokemon.name}">
+                <span class="pokemon-id">#${String(pokemon.id).padStart(3, '0')}</span>
+                <span class="pokemon-name">${pokemon.name}</span>
+                <span class="pokemon-card-content">
+                    <span class="pokemon-types">${getPokemonTypesTemplate(pokemon)}</span>
+                    <img data-id="card-image" src="${getPokemonCardImage(pokemon)}" alt="">
+                </span>
+            </button>
+        </li>`;
+}
