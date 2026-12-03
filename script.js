@@ -2,21 +2,39 @@ const pokemons = [];
 
 let offset = 0;
 let hasMore = true;
+let isLoading = false;
 
 const loadingScreenRef = document.getElementById('loading-screen');
 const pokemonListRef = document.getElementById('pokemon-list');
+const loadMoreButtonRef = document.getElementById('load-more-button');
+const searchFeedbackRef = document.getElementById('search-feedback');
 
-// Initialisiert den Pokédex.
+// Initialisiert den Pokédex und registriert die EventListener.
 async function init() {
-    loadingScreenRef.hidden = false;
+    loadMoreButtonRef.addEventListener('click', loadMorePokemons);
+    await loadMorePokemons();
+}
 
+// Aktualisiert den Loading-Zustand und die dazugehörigen DOM-Elemente.
+function setLoading(loading) {
+    isLoading = loading;
+    loadingScreenRef.hidden = !loading;
+    loadMoreButtonRef.disabled = loading || !hasMore;
+}
+
+// Lädt weitere Pokémon und aktualisiert anschließend die Listenansicht.
+async function loadMorePokemons() {
+    if (isLoading || !hasMore) return;
+    setLoading(true);
+    searchFeedbackRef.textContent = '';
     try {
         await loadPokemonBatch();
         renderPokemonCards();
     } catch (error) {
         console.error(error);
+        searchFeedbackRef.textContent = 'Could not load Pokémon.';
     } finally {
-        loadingScreenRef.hidden = true;
+        setLoading(false);
     }
 }
 
@@ -33,7 +51,6 @@ async function loadPokemonBatch() {
     // Aktualisiert den Zustand, ob weitere Pokémon verfügbar sind.
     hasMore = batch.hasMore;
 }
-
 
 // Rendert alle übergebenen Pokémon mithilfe der HTML-Templates.
 function renderPokemonCards(pokemonCollection = pokemons) {
