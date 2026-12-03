@@ -20,3 +20,18 @@ function getCachedData(url) {
         return null;
     }
 }
+
+// Speichert API-Daten in der Map und im localStorage.
+function saveCachedData(url, data) {
+    apiCache.set(url, data);
+
+    try {
+        localStorage.setItem(
+            CACHE_PREFIX + url,
+            JSON.stringify(data)
+        );
+    } catch (error) {
+        console.warn('Could not save persistent cache:', error);
+    }
+}
+
