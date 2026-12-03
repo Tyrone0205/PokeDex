@@ -31,3 +31,14 @@
         animation: none;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .pokemon-card {
+        transition: none;
+    }
+
+    .pokemon-card:hover,
+    .pokemon-card:active {
+        transform: none;
+    }
+}
