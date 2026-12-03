@@ -12,3 +12,39 @@
     max-width: 320px;
     min-width: 0;
 }
+
+/* Pokémon-Karte */
+.pokemon-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    text-align: left;
+    color: var(--text-primary);
+
+    background-color: var(--card-color, var(--surface-color));
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.4),
+        rgba(0, 0, 0, 0.4)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+
+    transition: transform 200ms,
+                box-shadow 200ms,
+                border-color 200ms;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.pokemon-card:active {
+    transform: translateY(0);
+}
