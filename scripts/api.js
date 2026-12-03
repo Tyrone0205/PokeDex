@@ -52,3 +52,9 @@ async function fetchData(url) {
     return data;
 }
 
+// Ruft eine Liste mit Pokémon-Namen und URLs ab.
+async function fetchPokemonList(offset) {
+    const url = `${BASE_URL}pokemon/?limit=${POKEMON_LIMIT}&offset=${offset}`;
+    return await fetchData(url);
+}
+
