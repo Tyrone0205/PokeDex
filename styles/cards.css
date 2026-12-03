@@ -1,0 +1,14 @@
+/* Pokémon-Liste */
+.pokemon-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.pokemon-list > li {
+    flex: 1 1 240px;
+    max-width: 320px;
+    min-width: 0;
+}
