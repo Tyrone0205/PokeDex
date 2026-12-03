@@ -35,3 +35,20 @@ function saveCachedData(url, data) {
     }
 }
 
+// Ruft Daten aus dem Cache oder von der API ab.
+async function fetchData(url) {
+    const cachedData = getCachedData(url);
+    if (cachedData !== null) {
+        return cachedData;
+    }
+
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error(`HTTP Error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    saveCachedData(url, data);
+    return data;
+}
+
