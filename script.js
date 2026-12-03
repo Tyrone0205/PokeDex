@@ -18,3 +18,12 @@ async function init() {
         loadingScreenRef.hidden = true;
     }
 }
+
+// Lädt weitere Pokémon und speichert diese im Array.
+async function loadPokemonBatch() {
+    const batch = await fetchPokemonBatch(offset);
+
+    pokemons.push(...batch.pokemons);
+    offset += batch.pokemons.length;
+    hasMore = batch.hasMore;
+}
