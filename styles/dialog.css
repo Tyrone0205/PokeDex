@@ -97,3 +97,12 @@ html:has(.pokemon-dialog[open]) {
     flex-wrap: wrap;
 }
 
+/* Animiertes Pokémon-Bild */
+.dialog-pokemon-image {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    align-self: center;
+
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35));
+}
