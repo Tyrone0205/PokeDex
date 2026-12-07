@@ -34,3 +34,10 @@
 html:has(.pokemon-dialog[open]) {
     overflow: hidden;
 }
+
+/* Scrollbarer Dialog-Inhalt */
+.dialog-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
