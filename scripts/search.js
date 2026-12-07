@@ -49,6 +49,18 @@ async function searchPokemons(event) {
     }
 }
 
+// Filtert sämtliche Pokémon-Namen anhand des Suchbegriffs.
+// Die Detaildaten werden ausschließlich für passende Pokémon abgerufen.
+async function findPokemonMatches(searchValue) {
+    const pokemonNames = await fetchAllPokemonNames();
+
+    const matches = pokemonNames.filter(
+        pokemon => pokemon.name.includes(searchValue)
+    );
+
+    return await fetchPokemonDetails(matches);
+}
+
 // Speichert und rendert die aktuellen Suchergebnisse.
 function renderSearchResults(results) {
     searchResults = results;
