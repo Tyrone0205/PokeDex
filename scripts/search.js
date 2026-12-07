@@ -32,3 +32,12 @@ function handleSearchInput() {
         resetPokemonSearch();
     }
 }
+
+// Speichert und rendert die aktuellen Suchergebnisse.
+function renderSearchResults(results) {
+    searchResults = results;
+    renderPokemonCards(searchResults);
+
+    searchFeedbackRef.innerHTML =
+        results.length === 0 ? getNoMatchTemplate() : '';
+}
