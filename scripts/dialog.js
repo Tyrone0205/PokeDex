@@ -54,3 +54,16 @@ function changeDialogPokemon(direction) {
 
     renderPokemonDialog();
 }
+
+// Schließt die Pokémon-Detailansicht.
+function closePokemonDialog() {
+    pokemonDialogRef.close();
+}
+
+
+// Schließt den Dialog bei einem Klick außerhalb der Pokémon-Karte.
+function handleDialogBackdropClick(event) {
+    if (event.target === pokemonDialogRef) {
+        closePokemonDialog();
+    }
+}
