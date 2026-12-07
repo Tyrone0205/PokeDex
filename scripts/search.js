@@ -33,6 +33,22 @@ function handleSearchInput() {
     }
 }
 
+// Führt die globale Pokémon-Suche aus.
+async function searchPokemons(event) {
+    event.preventDefault();
+    const searchValue = getSearchValue();
+    if (isLoading || searchValue.length < MIN_SEARCH_LENGTH) return;
+    setLoading(true);
+    try {
+        renderSearchResults(await findPokemonMatches(searchValue));
+    } catch (error) {
+        console.error(error);
+        searchFeedbackRef.textContent = 'Could not search Pokémon.';
+    } finally {
+        setLoading(false);
+    }
+}
+
 // Speichert und rendert die aktuellen Suchergebnisse.
 function renderSearchResults(results) {
     searchResults = results;

@@ -1,5 +1,4 @@
 const pokemons = [];
-let searchResults = null;
 
 let offset = 0;
 let hasMore = true;
