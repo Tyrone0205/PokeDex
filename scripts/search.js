@@ -16,3 +16,19 @@ function initPokemonSearch() {
 function getSearchValue() {
     return searchInputRef.value.trim().toLowerCase();
 }
+
+// Aktiviert die Suche erst ab drei Zeichen und außerhalb eines Ladevorgangs.
+function updateSearchButton() {
+    searchButtonRef.disabled =
+        isLoading || getSearchValue().length < MIN_SEARCH_LENGTH;
+}
+
+
+// Reagiert auf Änderungen innerhalb des Suchfeldes.
+function handleSearchInput() {
+    updateSearchButton();
+
+    if (!isLoading && getSearchValue() === '') {
+        resetPokemonSearch();
+    }
+}
