@@ -149,3 +149,15 @@ html:has(.pokemon-dialog[open]) {
     font-size: 24px;
 }
 
+/* Einzelner Basiswert */
+.pokemon-stat {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 16px;
+    text-transform: capitalize;
+}
+
