@@ -194,3 +194,9 @@ html:has(.pokemon-dialog[open]) {
     background-color: var(--card-color, var(--accent-color));
     border-radius: 10px;
 }
+
+/* Fortschritt (Firefox) */
+.pokemon-stat > progress::-moz-progress-bar {
+    background-color: var(--card-color, var(--accent-color));
+    border-radius: 10px;
+}
