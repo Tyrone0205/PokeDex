@@ -17,14 +17,13 @@ function initPokemonDialog() {
     pokemonDialogRef.addEventListener('click', handleDialogBackdropClick);
 }
 
-// Ermittelt das angeklickte Pokémon anhand seiner im DOM hinterlegten ID.
+// Ermittelt das angeklickte Pokémon innerhalb der aktuellen Ansicht.
 function openPokemonDialog(event) {
     const cardRef = event.target.closest('[data-id="card"]');
     if (!cardRef) return;
 
     const pokemonId = Number(cardRef.dataset.pokemonId);
-
-    currentPokemonIndex = pokemons.findIndex(
+    currentPokemonIndex = getVisiblePokemons().findIndex(
         pokemon => pokemon.id === pokemonId
     );
 
@@ -35,22 +34,24 @@ function openPokemonDialog(event) {
 
 // Rendert das aktuell ausgewählte Pokémon innerhalb des Dialogs.
 function renderPokemonDialog() {
-    const pokemon = pokemons[currentPokemonIndex];
+    const visiblePokemons = getVisiblePokemons();
+    const pokemon = visiblePokemons[currentPokemonIndex];
 
     pokemonDialogRef.dataset.type = pokemon.types[0].type.name;
     dialogContentRef.innerHTML = getPokemonDialogTemplate(pokemon);
 
     dialogCounterRef.textContent =
-        `${currentPokemonIndex + 1} / ${pokemons.length}`;
+        `${currentPokemonIndex + 1} / ${visiblePokemons.length}`;
 }
 
-// Wechselt zum vorherigen oder nächsten geladenen Pokémon.
+// Navigiert zwischen den Pokémon der aktuell dargestellten Sammlung.
 function changeDialogPokemon(direction) {
-    if (!pokemonDialogRef.open || pokemons.length === 0) return;
+    const visiblePokemons = getVisiblePokemons();
+    if (!pokemonDialogRef.open || visiblePokemons.length === 0) return;
 
     currentPokemonIndex =
-        (currentPokemonIndex + direction + pokemons.length)
-        % pokemons.length;
+        (currentPokemonIndex + direction + visiblePokemons.length)
+        % visiblePokemons.length;
 
     renderPokemonDialog();
 }
