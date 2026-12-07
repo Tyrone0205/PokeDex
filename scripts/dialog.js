@@ -32,3 +32,14 @@ function openPokemonDialog(event) {
     renderPokemonDialog();
     pokemonDialogRef.showModal();
 }
+
+// Rendert das aktuell ausgewählte Pokémon innerhalb des Dialogs.
+function renderPokemonDialog() {
+    const pokemon = pokemons[currentPokemonIndex];
+
+    pokemonDialogRef.dataset.type = pokemon.types[0].type.name;
+    dialogContentRef.innerHTML = getPokemonDialogTemplate(pokemon);
+
+    dialogCounterRef.textContent =
+        `${currentPokemonIndex + 1} / ${pokemons.length}`;
+}
