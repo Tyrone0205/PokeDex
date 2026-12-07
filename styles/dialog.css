@@ -56,3 +56,23 @@ html:has(.pokemon-dialog[open]) {
         rgba(0, 0, 0, 0.35)
     );
 }
+
+/* Pokéball im Hintergrund */
+.dialog-hero::before {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 180px;
+    height: 180px;
+
+    background: url('../assets/icons/pokeball.svg') center / contain no-repeat;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.dialog-hero > * {
+    position: relative;
+}
