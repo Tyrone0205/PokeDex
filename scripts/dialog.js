@@ -16,3 +16,19 @@ function initPokemonDialog() {
     nextButtonRef.addEventListener('click', () => changeDialogPokemon(1));
     pokemonDialogRef.addEventListener('click', handleDialogBackdropClick);
 }
+
+// Ermittelt das angeklickte Pokémon anhand seiner im DOM hinterlegten ID.
+function openPokemonDialog(event) {
+    const cardRef = event.target.closest('[data-id="card"]');
+    if (!cardRef) return;
+
+    const pokemonId = Number(cardRef.dataset.pokemonId);
+
+    currentPokemonIndex = pokemons.findIndex(
+        pokemon => pokemon.id === pokemonId
+    );
+
+    if (currentPokemonIndex === -1) return;
+    renderPokemonDialog();
+    pokemonDialogRef.showModal();
+}
