@@ -14,6 +14,8 @@ const searchFeedbackRef = document.getElementById('search-feedback');
 async function init() {
     loadMoreButtonRef.addEventListener('click', loadMorePokemons);
     initPokemonDialog();
+    initPokemonSearch();
+
     await loadMorePokemons();
 }
 
@@ -22,11 +24,16 @@ function setLoading(loading) {
     isLoading = loading;
     loadingScreenRef.hidden = !loading;
     loadMoreButtonRef.disabled = loading || !hasMore;
+
+    loadMoreButtonRef.hidden = searchResults !== null;
+
+    searchInputRef.disabled = loading;
+    updateSearchButton();
 }
 
 // Lädt weitere Pokémon und aktualisiert anschließend die Listenansicht.
 async function loadMorePokemons() {
-    if (isLoading || !hasMore) return;
+    if (isLoading || !hasMore || searchResults !== null) return;
     setLoading(true);
     searchFeedbackRef.textContent = '';
     try {
