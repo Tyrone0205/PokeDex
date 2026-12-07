@@ -67,4 +67,27 @@
     .pokemon-name {
         font-size: 20px;
     }
+
+    .pokemon-dialog {
+        max-width: calc(100% - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+
+    .dialog-hero,
+    .dialog-details {
+        padding: 20px;
+    }
+
+    .dialog-pokemon-name {
+        font-size: 26px;
+    }
+
+    .dialog-pokemon-image {
+        width: 130px;
+        height: 130px;
+    }
+
+    .dialog-navigation {
+        padding: 12px 20px;
+    }
 }
