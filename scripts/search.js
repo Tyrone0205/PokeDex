@@ -41,3 +41,12 @@ function renderSearchResults(results) {
     searchFeedbackRef.innerHTML =
         results.length === 0 ? getNoMatchTemplate() : '';
 }
+
+// Setzt die Suche zurück und zeigt die regulär geladenen Pokémon an.
+function resetPokemonSearch() {
+    searchResults = null;
+    searchFeedbackRef.innerHTML = '';
+
+    renderPokemonCards();
+    setLoading(false);
+}
