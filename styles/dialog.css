@@ -42,6 +42,36 @@ html:has(.pokemon-dialog[open]) {
     overflow-y: auto;
 }
 
+/* Scrollbar */
+.dialog-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+
+/* Hintergrund der Scrollbar */
+.dialog-content::-webkit-scrollbar-track {
+    background-color: var(--surface-color);
+}
+
+
+/* Beweglicher Teil der Scrollbar */
+.dialog-content::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 10px;
+}
+
+
+/* Hovereffekt der Scrollbar */
+.dialog-content::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-secondary);
+}
+
+
+/* Entfernt die Pfeile der Scrollbar */
+.dialog-content::-webkit-scrollbar-button {
+    display: none;
+}
+
 /* Pokémon-Hero */
 .dialog-hero {
     position: relative;
