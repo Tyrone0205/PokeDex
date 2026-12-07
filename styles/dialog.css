@@ -200,3 +200,16 @@ html:has(.pokemon-dialog[open]) {
     background-color: var(--card-color, var(--accent-color));
     border-radius: 10px;
 }
+
+/* Dialog-Navigation */
+.dialog-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 16px;
+    padding: 16px 24px;
+
+    border-top: 1px solid var(--border-color);
+}
+
