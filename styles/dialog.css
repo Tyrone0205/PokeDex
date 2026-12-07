@@ -136,3 +136,16 @@ html:has(.pokemon-dialog[open]) {
 .close-dialog-button:hover {
     background-color: var(--accent-color);
 }
+
+/* Detailbereich */
+.dialog-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+}
+
+.dialog-details > h3 {
+    font-size: 24px;
+}
+
