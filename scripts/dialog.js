@@ -1,3 +1,4 @@
+//Dieser Index bedeutet das zunächst noch kein Pokemon ausgewählt wurde, also der Standard Wert
 let currentPokemonIndex = -1;
 
 const pokemonDialogRef = document.getElementById('pokemon-dialog');
@@ -7,3 +8,11 @@ const prevButtonRef = document.getElementById('prev-button');
 const nextButtonRef = document.getElementById('next-button');
 const dialogCounterRef = document.getElementById('dialog-counter');
 
+// Registriert sämtliche EventListener für die Dialogsteuerung.
+function initPokemonDialog() {
+    pokemonListRef.addEventListener('click', openPokemonDialog);
+    closeDialogButtonRef.addEventListener('click', closePokemonDialog);
+    prevButtonRef.addEventListener('click', () => changeDialogPokemon(-1));
+    nextButtonRef.addEventListener('click', () => changeDialogPokemon(1));
+    pokemonDialogRef.addEventListener('click', handleDialogBackdropClick);
+}
