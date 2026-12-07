@@ -83,3 +83,11 @@ html:has(.pokemon-dialog[open]) {
     font-weight: 600;
     color: rgba(255, 255, 255, 0.85);
 }
+
+/* Pokémon-Name */
+.dialog-pokemon-name {
+    font-size: 32px;
+    text-transform: capitalize;
+    overflow-wrap: anywhere;
+}
+
