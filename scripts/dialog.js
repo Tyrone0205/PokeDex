@@ -43,3 +43,14 @@ function renderPokemonDialog() {
     dialogCounterRef.textContent =
         `${currentPokemonIndex + 1} / ${pokemons.length}`;
 }
+
+// Wechselt zum vorherigen oder nächsten geladenen Pokémon.
+function changeDialogPokemon(direction) {
+    if (!pokemonDialogRef.open || pokemons.length === 0) return;
+
+    currentPokemonIndex =
+        (currentPokemonIndex + direction + pokemons.length)
+        % pokemons.length;
+
+    renderPokemonDialog();
+}
