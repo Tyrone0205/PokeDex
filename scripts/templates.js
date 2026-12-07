@@ -44,3 +44,19 @@ function getPokemonDialogImage(pokemon) {
     return pokemon.sprites.other?.showdown?.front_default
         || getPokemonCardImage(pokemon);
 }
+
+// Erstellt die HTML-Elemente für sämtliche Basiswerte eines Pokémon.
+function getPokemonStatsTemplate(pokemon) {
+    let statsHtml = '';
+
+    for (const entry of pokemon.stats) {
+        statsHtml += /*html*/`
+            <div class="pokemon-stat">
+                <span>${entry.stat.name.replaceAll('-', ' ')}</span>
+                <span>${entry.base_stat}</span>
+                <progress value="${entry.base_stat}" max="255"
+                    aria-label="${entry.stat.name}"></progress>
+            </div>`;
+    }
+    return statsHtml;
+}
