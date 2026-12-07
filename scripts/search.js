@@ -5,3 +5,9 @@ let searchResults = null;
 const searchFormRef = document.getElementById('search-form');
 const searchInputRef = document.getElementById('search-input');
 const searchButtonRef = document.getElementById('search-button');
+
+// Registriert die EventListener für die Suchfunktion.
+function initPokemonSearch() {
+    searchInputRef.addEventListener('input', handleSearchInput);
+    searchFormRef.addEventListener('submit', searchPokemons);
+}
