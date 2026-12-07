@@ -161,3 +161,11 @@ html:has(.pokemon-dialog[open]) {
     text-transform: capitalize;
 }
 
+.pokemon-stat > span:first-child {
+    color: var(--text-secondary);
+}
+
+.pokemon-stat > span:nth-child(2) {
+    font-weight: 700;
+}
+
