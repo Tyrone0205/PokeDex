@@ -50,3 +50,8 @@ function resetPokemonSearch() {
     renderPokemonCards();
     setLoading(false);
 }
+
+// Gibt die aktuell dargestellte Pokémon-Sammlung zurück.
+function getVisiblePokemons() {
+    return searchResults ?? pokemons;
+}
