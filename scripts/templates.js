@@ -76,3 +76,12 @@ function getPokemonStatsTemplate(pokemon) {
     }
     return statsHtml;
 }
+
+// Erstellt die Meldung für eine erfolglose Pokémon-Suche.
+function getNoMatchTemplate() {
+    return /*html*/`
+        <p class="not-found" data-id="not-found">
+            No match found.
+        </p>
+    `;
+}
