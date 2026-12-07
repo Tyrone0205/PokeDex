@@ -34,3 +34,13 @@ function getPokemonCardTemplate(pokemon) {
             </button>
         </li>`;
 }
+
+// Gibt das animierte Pokémon-Bild oder ein statisches Ersatzbild zurück.
+function getPokemonDialogImage(pokemon) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return getPokemonCardImage(pokemon);
+    }
+
+    return pokemon.sprites.other?.showdown?.front_default
+        || getPokemonCardImage(pokemon);
+}
