@@ -11,3 +11,8 @@ function initPokemonSearch() {
     searchInputRef.addEventListener('input', handleSearchInput);
     searchFormRef.addEventListener('submit', searchPokemons);
 }
+
+// Entfernt äußere Leerzeichen und wandelt die Eingabe in Kleinbuchstaben um.
+function getSearchValue() {
+    return searchInputRef.value.trim().toLowerCase();
+}
