@@ -29,3 +29,8 @@
     background-color: rgba(0, 0, 0, 0.75);
     backdrop-filter: blur(4px);
 }
+
+/* Verhindert das Scrollen der Website bei geöffnetem Dialog */
+html:has(.pokemon-dialog[open]) {
+    overflow: hidden;
+}
