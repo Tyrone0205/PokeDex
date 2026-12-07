@@ -91,3 +91,9 @@ html:has(.pokemon-dialog[open]) {
     overflow-wrap: anywhere;
 }
 
+/* Pokémon-Typen */
+.dialog-hero .pokemon-types {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
