@@ -12,6 +12,7 @@ const searchFeedbackRef = document.getElementById('search-feedback');
 // Initialisiert den Pokédex und registriert die EventListener.
 async function init() {
     loadMoreButtonRef.addEventListener('click', loadMorePokemons);
+    initPokemonDialog();
     await loadMorePokemons();
 }
 
@@ -62,6 +63,8 @@ function renderPokemonCards(pokemonCollection = pokemons) {
 
     pokemonListRef.innerHTML = cardsHtml;
 }
+
+
 
 // Initialisiert den Pokédex, sobald der DOM vollständig aufgebaut ist.
 document.addEventListener('DOMContentLoaded', init);
