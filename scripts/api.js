@@ -47,3 +47,14 @@ async function fetchPokemonBatch(offset) {
         hasMore: pokemonList.next !== null
     };
 }
+
+// Ruft die Detaildaten der übergebenen Pokémon parallel ab.
+function fetchPokemonDetails(pokemonEntries) {
+    const promises = [];
+
+    for (const pokemon of pokemonEntries) {
+        promises.push(fetchData(pokemon.url));
+    }
+
+    return Promise.all(promises);
+}
