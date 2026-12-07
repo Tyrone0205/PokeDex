@@ -36,14 +36,9 @@ async function fetchPokemonList(offset) {
 // Dieser Wert wird später zur Steuerung des Load-More-Buttons verwendet.
 async function fetchPokemonBatch(offset) {
     const pokemonList = await fetchPokemonList(offset);
-    const promises = [];
-
-    for (const pokemon of pokemonList.results) {
-        promises.push(fetchData(pokemon.url));
-    }
 
     return {
-        pokemons: await Promise.all(promises),
+        pokemons: await fetchPokemonDetails(pokemonList.results),
         hasMore: pokemonList.next !== null
     };
 }
@@ -57,4 +52,15 @@ function fetchPokemonDetails(pokemonEntries) {
     }
 
     return Promise.all(promises);
+}
+
+// Ruft sämtliche Pokémon-Namen und URLs ab, jedoch keine Detaildaten.
+// count: Gesamtanzahl der verfügbaren Pokémon innerhalb der API.
+// Die Namensliste wird erst bei der ersten Suche geladen und gecacht.
+async function fetchAllPokemonNames() {
+    const pokemonList = await fetchPokemonList(0);
+    const url = `${BASE_URL}pokemon/?limit=${pokemonList.count}&offset=0`;
+    const allPokemonList = await fetchData(url);
+
+    return allPokemonList.results;
 }
