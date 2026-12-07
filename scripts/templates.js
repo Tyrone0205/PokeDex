@@ -35,6 +35,22 @@ function getPokemonCardTemplate(pokemon) {
         </li>`;
 }
 
+// Erstellt das HTML-Template der Pokémon-Detailansicht.
+function getPokemonDialogTemplate(pokemon) {
+    return /*html*/`
+        <div class="dialog-hero">
+            <span class="dialog-pokemon-id">#${String(pokemon.id).padStart(3, '0')}</span>
+            <h2 class="dialog-pokemon-name">${pokemon.name}</h2>
+            <div class="pokemon-types">${getPokemonTypesTemplate(pokemon)}</div>
+            <img class="dialog-pokemon-image" data-id="dialog-image"
+                src="${getPokemonDialogImage(pokemon)}" alt="${pokemon.name}">
+        </div>
+        <section class="dialog-details">
+            <h3>Base Stats</h3>
+            ${getPokemonStatsTemplate(pokemon)}
+        </section>`;
+}
+
 // Gibt das animierte Pokémon-Bild oder ein statisches Ersatzbild zurück.
 function getPokemonDialogImage(pokemon) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
