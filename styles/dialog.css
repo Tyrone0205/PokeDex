@@ -76,3 +76,10 @@ html:has(.pokemon-dialog[open]) {
 .dialog-hero > * {
     position: relative;
 }
+
+/* Pokémon-ID */
+.dialog-pokemon-id {
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
