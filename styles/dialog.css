@@ -183,3 +183,9 @@ html:has(.pokemon-dialog[open]) {
     background-color: var(--border-color);
 }
 
+/* Hintergrund des Fortschrittsbalkens (Chrome, Edge, Safari) */
+.pokemon-stat > progress::-webkit-progress-bar {
+    background-color: var(--border-color);
+    border-radius: 10px;
+}
+
