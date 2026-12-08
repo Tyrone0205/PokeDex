@@ -74,3 +74,18 @@ async function fetchPokemonEvolution(pokemon) {
     const evolution = await fetchData(species.evolution_chain.url);
     return await fetchEvolutionNode(evolution.chain);
 }
+
+// Lädt die einzelnen Pokémon eines Entwicklungsbaums rekursiv.
+async function fetchEvolutionNode(chain) {
+    const species = await fetchData(chain.species.url);
+    const variety = species.varieties.find(entry => entry.is_default);
+    const pokemon = variety ? await fetchData(variety.pokemon.url) : null;
+
+    return {
+        name: chain.species.name,
+        pokemon: pokemon,
+        evolutions: await Promise.all(
+            chain.evolves_to.map(fetchEvolutionNode)
+        )
+    };
+}
