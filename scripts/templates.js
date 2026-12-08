@@ -46,8 +46,8 @@ function getPokemonDialogTemplate(pokemon) {
                 src="${getPokemonDialogImage(pokemon)}" alt="${pokemon.name}">
         </div>
         <section class="dialog-details">
-            <h3>Base Stats</h3>
-            ${getPokemonStatsTemplate(pokemon)}
+            ${getDialogTabsTemplate()}
+            <div id="dialog-tab-content" class="dialog-tab-content"></div>
         </section>`;
 }
 
