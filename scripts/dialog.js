@@ -89,3 +89,16 @@ function updateDialogTabs() {
         tab.setAttribute('aria-pressed', String(isActive));
     }
 }
+
+// Rendert den aktiven Dialogbereich und lädt bei Bedarf die Evolution.
+function renderDialogTab() {
+    const pokemon = getVisiblePokemons()[currentPokemonIndex];
+    const tabContentRef = document.getElementById('dialog-tab-content');
+
+    updateDialogTabs();
+    tabContentRef.innerHTML = getDialogTabTemplate(pokemon, activeDialogTab);
+
+    if (activeDialogTab === 'evolution') {
+        renderEvolutionTab(pokemon, tabContentRef);
+    }
+}
