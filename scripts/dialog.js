@@ -41,9 +41,12 @@ function renderPokemonDialog() {
 
     pokemonDialogRef.dataset.type = pokemon.types[0].type.name;
     dialogContentRef.innerHTML = getPokemonDialogTemplate(pokemon);
+    dialogContentRef.scrollTop = 0;
 
     dialogCounterRef.textContent =
         `${currentPokemonIndex + 1} / ${visiblePokemons.length}`;
+
+    renderDialogTab();
 }
 
 // Navigiert zwischen den Pokémon der aktuell dargestellten Sammlung.
