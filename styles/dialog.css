@@ -272,3 +272,46 @@ html:has(.pokemon-dialog[open]) {
     background-color: var(--card-color, var(--accent-color));
     border-color: var(--text-primary);
 }
+
+/* Dialog-Tabs */
+.dialog-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dialog-tabs > button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 8px 4px;
+
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: transparent;
+
+    border: none;
+    border-bottom: 3px solid transparent;
+
+    transition: color 200ms, border-color 200ms;
+}
+
+.dialog-tabs > button:hover {
+    color: var(--text-primary);
+}
+
+.dialog-tabs > button[aria-pressed="true"] {
+    color: var(--text-primary);
+    border-bottom-color: var(--card-color);
+}
+
+
+/* Dynamischer Tab-Inhalt */
+.dialog-tab-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 180px;
+}
