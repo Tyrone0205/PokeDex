@@ -1,5 +1,6 @@
 //Dieser Index bedeutet das zunächst noch kein Pokemon ausgewählt wurde, also der Standard Wert
 let currentPokemonIndex = -1;
+let activeDialogTab = 'about';
 
 const pokemonDialogRef = document.getElementById('pokemon-dialog');
 const dialogContentRef = document.getElementById('dialog-content');
@@ -14,6 +15,7 @@ function initPokemonDialog() {
     closeDialogButtonRef.addEventListener('click', closePokemonDialog);
     prevButtonRef.addEventListener('click', () => changeDialogPokemon(-1));
     nextButtonRef.addEventListener('click', () => changeDialogPokemon(1));
+    dialogContentRef.addEventListener('click', handleDialogTabClick);
     pokemonDialogRef.addEventListener('click', handleDialogBackdropClick);
 }
 
@@ -67,4 +69,13 @@ function handleDialogBackdropClick(event) {
     if (event.target === pokemonDialogRef) {
         closePokemonDialog();
     }
+}
+
+// Ermittelt den ausgewählten Dialogbereich anhand des data-tab-Attributs.
+function handleDialogTabClick(event) {
+    const tabRef = event.target.closest('[data-tab]');
+    if (!tabRef || activeDialogTab === tabRef.dataset.tab) return;
+
+    activeDialogTab = tabRef.dataset.tab;
+    renderDialogTab();
 }
