@@ -85,3 +85,14 @@ function getNoMatchTemplate() {
         </p>
     `;
 }
+
+// Erstellt die Navigation zwischen den verschiedenen Dialogbereichen.
+function getDialogTabsTemplate() {
+    return /*html*/`
+        <div class="dialog-tabs" role="group" aria-label="Pokémon information">
+            <button type="button" data-tab="about" aria-label="About" aria-pressed="true">About</button>
+            <button type="button" data-tab="stats" aria-label="Base Stats" aria-pressed="false">Base Stats</button>
+            <button type="button" data-tab="evolution" aria-label="Evolution" aria-pressed="false">Evolution</button>
+            <button type="button" data-tab="shiny" aria-label="Shiny" aria-pressed="false">Shiny</button>
+        </div>`;
+}
