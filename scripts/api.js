@@ -64,3 +64,13 @@ async function fetchAllPokemonNames() {
 
     return allPokemonList.results;
 }
+
+// Ruft die Entwicklungskette des ausgewählten Pokémon ab.
+async function fetchPokemonEvolution(pokemon) {
+    const species = await fetchData(pokemon.species.url);
+
+    if (!species.evolution_chain) return null;
+
+    const evolution = await fetchData(species.evolution_chain.url);
+    return await fetchEvolutionNode(evolution.chain);
+}
