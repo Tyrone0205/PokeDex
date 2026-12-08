@@ -96,3 +96,26 @@ function getDialogTabsTemplate() {
             <button type="button" data-tab="shiny" aria-label="Shiny" aria-pressed="false">Shiny</button>
         </div>`;
 }
+
+// Gibt die Fähigkeiten des Pokémon als formatierten String zurück.
+function getPokemonAbilities(pokemon) {
+    return pokemon.abilities
+        .map(entry => entry.ability.name.replaceAll('-', ' '))
+        .join(', ');
+}
+
+
+// Erstellt die allgemeinen Informationen des Pokémon.
+function getPokemonAboutTemplate(pokemon) {
+    return /*html*/`
+        <dl class="pokemon-about">
+            <dt>Height</dt>
+            <dd>${pokemon.height / 10} m</dd>
+            <dt>Weight</dt>
+            <dd>${pokemon.weight / 10} kg</dd>
+            <dt>Base Experience</dt>
+            <dd>${pokemon.base_experience ?? 'Unknown'} XP</dd>
+            <dt>Abilities</dt>
+            <dd class="pokemon-abilities">${getPokemonAbilities(pokemon)}</dd>
+        </dl>`;
+}
