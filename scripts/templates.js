@@ -104,7 +104,6 @@ function getPokemonAbilities(pokemon) {
         .join(', ');
 }
 
-
 // Erstellt die allgemeinen Informationen des Pokémon.
 function getPokemonAboutTemplate(pokemon) {
     return /*html*/`
@@ -118,4 +117,26 @@ function getPokemonAboutTemplate(pokemon) {
             <dt>Abilities</dt>
             <dd class="pokemon-abilities">${getPokemonAbilities(pokemon)}</dd>
         </dl>`;
+}
+
+// Gibt das Shiny-Bild des Pokémon zurück, sofern vorhanden.
+function getPokemonShinyImage(pokemon) {
+    return pokemon.sprites.other?.['official-artwork']?.front_shiny
+        || pokemon.sprites.front_shiny;
+}
+
+// Erstellt den Vergleich zwischen normalem und Shiny-Pokémon.
+function getPokemonShinyTemplate(pokemon) {
+    const shinyImage = getPokemonShinyImage(pokemon);
+    return /*html*/`
+        <div class="shiny-comparison">
+            <figure>
+                <img src="${getPokemonCardImage(pokemon)}" alt="Normal ${pokemon.name}">
+                <figcaption>Normal</figcaption>
+            </figure>
+            <figure>
+                ${shinyImage ? `<img src="${shinyImage}" alt="Shiny ${pokemon.name}">` : '<p>Not available</p>'}
+                <figcaption>Shiny</figcaption>
+            </figure>
+        </div>`;
 }
