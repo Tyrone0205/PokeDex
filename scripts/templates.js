@@ -140,3 +140,29 @@ function getPokemonShinyTemplate(pokemon) {
             </figure>
         </div>`;
 }
+
+// Erstellt das Template eines Pokémon innerhalb des Entwicklungsbaums.
+function getEvolutionNodeTemplate(node) {
+    const children = node.evolutions.map(getEvolutionNodeTemplate).join('');
+    const image = node.pokemon ? getPokemonCardImage(node.pokemon) : './assets/icons/pokeball.svg';
+
+    return /*html*/`
+        <li class="evolution-node">
+            <figure>
+                <img src="${image}" alt="${node.name}">
+                <figcaption>${node.name}</figcaption>
+            </figure>
+            ${children ? `<ul>${children}</ul>` : ''}
+        </li>`;
+}
+
+
+// Erstellt den vollständigen Entwicklungsbaum.
+function getEvolutionTemplate(evolution) {
+    if (!evolution) return '<p>No evolution data available.</p>';
+
+    return /*html*/`
+        <ul class="evolution-tree">
+            ${getEvolutionNodeTemplate(evolution)}
+        </ul>`;
+}
