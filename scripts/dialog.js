@@ -22,14 +22,14 @@ function initPokemonDialog() {
 // Ermittelt das angeklickte Pokémon innerhalb der aktuellen Ansicht.
 function openPokemonDialog(event) {
     const cardRef = event.target.closest('[data-id="card"]');
-    if (!cardRef) return;
+    if (!cardRef || isLoading) return;
 
     const pokemonId = Number(cardRef.dataset.pokemonId);
     currentPokemonIndex = getVisiblePokemons().findIndex(
         pokemon => pokemon.id === pokemonId
     );
-
     if (currentPokemonIndex === -1) return;
+    activeDialogTab = 'about';
     renderPokemonDialog();
     pokemonDialogRef.showModal();
 }
