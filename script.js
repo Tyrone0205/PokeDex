@@ -12,6 +12,9 @@ const searchFeedbackRef = document.getElementById('search-feedback');
 // Initialisiert den Pokédex und registriert die EventListener.
 async function init() {
     loadMoreButtonRef.addEventListener('click', loadMorePokemons);
+    initPokemonDialog();
+    initPokemonSearch();
+
     await loadMorePokemons();
 }
 
@@ -20,11 +23,16 @@ function setLoading(loading) {
     isLoading = loading;
     loadingScreenRef.hidden = !loading;
     loadMoreButtonRef.disabled = loading || !hasMore;
+
+    loadMoreButtonRef.hidden = searchResults !== null;
+
+    searchInputRef.disabled = loading;
+    updateSearchButton();
 }
 
 // Lädt weitere Pokémon und aktualisiert anschließend die Listenansicht.
 async function loadMorePokemons() {
-    if (isLoading || !hasMore) return;
+    if (isLoading || !hasMore || searchResults !== null) return;
     setLoading(true);
     searchFeedbackRef.textContent = '';
     try {
@@ -62,6 +70,8 @@ function renderPokemonCards(pokemonCollection = pokemons) {
 
     pokemonListRef.innerHTML = cardsHtml;
 }
+
+
 
 // Initialisiert den Pokédex, sobald der DOM vollständig aufgebaut ist.
 document.addEventListener('DOMContentLoaded', init);

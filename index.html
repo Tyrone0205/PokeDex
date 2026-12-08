@@ -81,16 +81,36 @@
 
     <dialog id="pokemon-dialog" class="pokemon-dialog" data-id="dialog" aria-label="Pokémon details">
 
-        <div id="dialog-content" class="dialog-content">
-            <!-- Pokémon details are rendered here -->
+        <button type="button" id="close-dialog-button" class="close-dialog-button" data-id="close-dialog-button"
+            aria-label="Close Pokémon details" autofocus>
+            ×
+        </button>
+
+        <div id="dialog-content" class="dialog-content" data-id="overlay-pokemon-name">
+        </div>
+
+        <div class="dialog-navigation">
+
+            <button type="button" id="prev-button" class="navigation-button" data-id="prev-button"
+                aria-label="Previous Pokémon">
+                ←
+            </button>
+
+            <p id="dialog-counter"></p>
+
+            <button type="button" id="next-button" class="navigation-button" data-id="next-button"
+                aria-label="Next Pokémon">
+                →
+            </button>
+
         </div>
 
     </dialog>
 
     <footer>
         <div class="content-container footer-content">
-            <p class="copyright"> 
-                <img src="./assets/icons/copyright.svg" alt=""> 
+            <p class="copyright">
+                <img src="./assets/icons/copyright.svg" alt="">
                 2026 Pokédex
             </p>
 

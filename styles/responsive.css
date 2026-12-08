@@ -67,4 +67,45 @@
     .pokemon-name {
         font-size: 20px;
     }
+
+    .pokemon-dialog {
+        max-width: calc(100% - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+
+    .dialog-hero,
+    .dialog-details {
+        padding: 20px;
+    }
+
+    .dialog-pokemon-name {
+        font-size: 26px;
+    }
+
+    .dialog-pokemon-image {
+        width: 130px;
+        height: 130px;
+    }
+
+    .dialog-navigation {
+        padding: 12px 20px;
+    }
+
+    .dialog-tabs > button {
+        flex-basis: calc(50% - 8px);
+    }
+
+    .pokemon-about > dt,
+    .pokemon-about > dd {
+        width: 50%;
+    }
+
+    .shiny-comparison {
+        gap: 8px;
+    }
+
+    .evolution-node img {
+        width: 80px;
+        height: 80px;
+    }
 }

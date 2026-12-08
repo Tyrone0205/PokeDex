@@ -36,14 +36,56 @@ async function fetchPokemonList(offset) {
 // Dieser Wert wird später zur Steuerung des Load-More-Buttons verwendet.
 async function fetchPokemonBatch(offset) {
     const pokemonList = await fetchPokemonList(offset);
+
+    return {
+        pokemons: await fetchPokemonDetails(pokemonList.results),
+        hasMore: pokemonList.next !== null
+    };
+}
+
+// Ruft die Detaildaten der übergebenen Pokémon parallel ab.
+function fetchPokemonDetails(pokemonEntries) {
     const promises = [];
 
-    for (const pokemon of pokemonList.results) {
+    for (const pokemon of pokemonEntries) {
         promises.push(fetchData(pokemon.url));
     }
 
+    return Promise.all(promises);
+}
+
+// Ruft sämtliche Pokémon-Namen und URLs ab, jedoch keine Detaildaten.
+// count: Gesamtanzahl der verfügbaren Pokémon innerhalb der API.
+// Die Namensliste wird erst bei der ersten Suche geladen und gecacht.
+async function fetchAllPokemonNames() {
+    const pokemonList = await fetchPokemonList(0);
+    const url = `${BASE_URL}pokemon/?limit=${pokemonList.count}&offset=0`;
+    const allPokemonList = await fetchData(url);
+
+    return allPokemonList.results;
+}
+
+// Ruft die Entwicklungskette des ausgewählten Pokémon ab.
+async function fetchPokemonEvolution(pokemon) {
+    const species = await fetchData(pokemon.species.url);
+
+    if (!species.evolution_chain) return null;
+
+    const evolution = await fetchData(species.evolution_chain.url);
+    return await fetchEvolutionNode(evolution.chain);
+}
+
+// Lädt die einzelnen Pokémon eines Entwicklungsbaums rekursiv.
+async function fetchEvolutionNode(chain) {
+    const species = await fetchData(chain.species.url);
+    const variety = species.varieties.find(entry => entry.is_default);
+    const pokemon = variety ? await fetchData(variety.pokemon.url) : null;
+
     return {
-        pokemons: await Promise.all(promises),
-        hasMore: pokemonList.next !== null
+        name: chain.species.name,
+        pokemon: pokemon,
+        evolutions: await Promise.all(
+            chain.evolves_to.map(fetchEvolutionNode)
+        )
     };
 }

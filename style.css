@@ -167,6 +167,11 @@ header {
     border-color: var(--accent-color);
 }
 
+.search-form > input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
 /* Globale Button-Styles */
 #search-button,
 #load-more-button {
@@ -279,4 +284,13 @@ footer {
 
 .footer-content a:hover {
     color: var(--accent-color);
+}
+
+/* Keine passenden Pokémon gefunden */
+.not-found {
+    padding: 32px 16px;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-secondary);
 }
