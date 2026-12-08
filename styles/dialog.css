@@ -315,3 +315,26 @@ html:has(.pokemon-dialog[open]) {
     gap: 16px;
     min-height: 180px;
 }
+
+/* Allgemeine Pokémon-Informationen */
+.pokemon-about {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 20px;
+}
+
+.pokemon-about > dt {
+    width: 45%;
+    color: var(--text-secondary);
+}
+
+.pokemon-about > dd {
+    width: 55%;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.pokemon-abilities {
+    text-transform: capitalize;
+}
