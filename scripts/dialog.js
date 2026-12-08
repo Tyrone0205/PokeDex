@@ -102,3 +102,18 @@ function renderDialogTab() {
         renderEvolutionTab(pokemon, tabContentRef);
     }
 }
+
+// Lädt und rendert die Entwicklungskette ausschließlich bei Bedarf.
+async function renderEvolutionTab(pokemon, tabContentRef) {
+    const loadingRef = tabContentRef.querySelector('.evolution-loading');
+    try {
+        const evolution = await fetchPokemonEvolution(pokemon);
+        if (!loadingRef.isConnected || !pokemonDialogRef.open) return;
+        tabContentRef.innerHTML = getEvolutionTemplate(evolution);
+    } catch (error) {
+        console.error(error);
+        if (loadingRef.isConnected && pokemonDialogRef.open) {
+            tabContentRef.textContent = 'Could not load evolution.';
+        }
+    }
+}
