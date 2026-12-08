@@ -90,4 +90,22 @@
     .dialog-navigation {
         padding: 12px 20px;
     }
+
+    .dialog-tabs > button {
+        flex-basis: calc(50% - 8px);
+    }
+
+    .pokemon-about > dt,
+    .pokemon-about > dd {
+        width: 50%;
+    }
+
+    .shiny-comparison {
+        gap: 8px;
+    }
+
+    .evolution-node img {
+        width: 80px;
+        height: 80px;
+    }
 }
