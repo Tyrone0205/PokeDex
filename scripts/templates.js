@@ -166,3 +166,19 @@ function getEvolutionTemplate(evolution) {
             ${getEvolutionNodeTemplate(evolution)}
         </ul>`;
 }
+
+// Gibt den HTML-Inhalt des ausgewählten Dialogbereichs zurück.
+function getDialogTabTemplate(pokemon, tab) {
+    switch (tab) {
+        case 'about':
+            return getPokemonAboutTemplate(pokemon);
+        case 'stats':
+            return getPokemonStatsTemplate(pokemon);
+        case 'shiny':
+            return getPokemonShinyTemplate(pokemon);
+        case 'evolution':
+            return '<p class="evolution-loading" role="status">Loading evolution...</p>';
+        default:
+            return '';
+    }
+}
