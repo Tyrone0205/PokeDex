@@ -79,3 +79,13 @@ function handleDialogTabClick(event) {
     activeDialogTab = tabRef.dataset.tab;
     renderDialogTab();
 }
+
+// Aktualisiert den Zustand sämtlicher Tab-Buttons.
+function updateDialogTabs() {
+    const tabs = dialogContentRef.querySelectorAll('[data-tab]');
+
+    for (const tab of tabs) {
+        const isActive = tab.dataset.tab === activeDialogTab;
+        tab.setAttribute('aria-pressed', String(isActive));
+    }
+}
