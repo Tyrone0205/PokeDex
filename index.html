@@ -17,6 +17,7 @@
 
     <!-- Scripts -->
     <script src="./scripts/api.js" defer></script>
+    <script src="./scripts/helper.js" defer></script>
     <script src="./scripts/templates.js" defer></script>
     <script src="./scripts/dialog.js" defer></script>
     <script src="./scripts/search.js" defer></script>
@@ -32,14 +33,10 @@
                 <h1>Pokédex</h1>
             </a>
 
-            <form id="search-form" class="search-form" role="search">
+            <div class="search-form" role="search">
                 <input type="search" id="search-input" data-id="search-input" placeholder="Search Pokémon..."
-                    aria-label="Search Pokémon" minlength="3" required>
-
-                <button type="submit" id="search-button" data-id="search-button" aria-label="Search Pokémon" disabled>
-                    Search
-                </button>
-            </form>
+                    aria-label="Search Pokémon" autocomplete="off">
+            </div>
 
         </div>
     </header>

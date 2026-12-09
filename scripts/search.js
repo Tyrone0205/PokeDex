@@ -1,58 +1,69 @@
 const MIN_SEARCH_LENGTH = 3;
+const SEARCH_DELAY = 400;
 
 let searchResults = null;
+let isSearching = false;
+let searchTimeout;
+let searchRequestId = 0;
 
-const searchFormRef = document.getElementById('search-form');
 const searchInputRef = document.getElementById('search-input');
-const searchButtonRef = document.getElementById('search-button');
 
-// Registriert die EventListener für die Suchfunktion.
+// Registriert den EventListener für die Live-Suche.
 function initPokemonSearch() {
     searchInputRef.addEventListener('input', handleSearchInput);
-    searchFormRef.addEventListener('submit', searchPokemons);
 }
 
-// Entfernt äußere Leerzeichen und wandelt die Eingabe in Kleinbuchstaben um.
+// Bereinigt den Suchbegriff.
 function getSearchValue() {
     return searchInputRef.value.trim().toLowerCase();
 }
 
-// Aktiviert die Suche erst ab drei Zeichen und außerhalb eines Ladevorgangs.
-function updateSearchButton() {
-    searchButtonRef.disabled =
-        isLoading || getSearchValue().length < MIN_SEARCH_LENGTH;
-}
-
-
-// Reagiert auf Änderungen innerhalb des Suchfeldes.
+// Startet die Suche nach einer kurzen Eingabepause.
 function handleSearchInput() {
-    updateSearchButton();
-
-    if (!isLoading && getSearchValue() === '') {
+    if (isLoading) return;
+    clearTimeout(searchTimeout);
+    const searchValue = getSearchValue();
+    const requestId = ++searchRequestId;
+    if (searchValue.length < MIN_SEARCH_LENGTH) {
         resetPokemonSearch();
+        return;
     }
+    preparePokemonSearch();
+    searchTimeout = setTimeout(
+        () => searchPokemons(searchValue, requestId), SEARCH_DELAY
+    );
 }
 
-// Führt die globale Pokémon-Suche aus.
-async function searchPokemons(event) {
-    event.preventDefault();
-    const searchValue = getSearchValue();
-    if (isLoading || searchValue.length < MIN_SEARCH_LENGTH) return;
-    setLoading(true);
+// Bereitet die Oberfläche für die Suche vor.
+function preparePokemonSearch() {
+    isSearching = true;
+    searchResults = [];
+    pokemonListRef.innerHTML = '';
+    searchFeedbackRef.textContent = '';
+    updateLoadingUI();
+}
+
+// Führt die aktuelle Pokémon-Suche aus.
+async function searchPokemons(searchValue, requestId) {
     try {
-        renderSearchResults(await findPokemonMatches(searchValue));
+        const results = await findPokemonMatches(searchValue, requestId);
+        if (requestId === searchRequestId) renderSearchResults(results);
     } catch (error) {
+        if (requestId !== searchRequestId) return;
         console.error(error);
         searchFeedbackRef.textContent = 'Could not search Pokémon.';
     } finally {
-        setLoading(false);
+        if (requestId === searchRequestId) {
+            isSearching = false;
+            updateLoadingUI();
+        }
     }
 }
 
-// Filtert sämtliche Pokémon-Namen anhand des Suchbegriffs.
-// Die Detaildaten werden ausschließlich für passende Pokémon abgerufen.
-async function findPokemonMatches(searchValue) {
+// Filtert Pokémon-Namen und lädt die passenden Detaildaten.
+async function findPokemonMatches(searchValue, requestId) {
     const pokemonNames = await fetchAllPokemonNames();
+    if (requestId !== searchRequestId) return [];
 
     const matches = pokemonNames.filter(
         pokemon => pokemon.name.includes(searchValue)
@@ -61,7 +72,7 @@ async function findPokemonMatches(searchValue) {
     return await fetchPokemonDetails(matches);
 }
 
-// Speichert und rendert die aktuellen Suchergebnisse.
+// Speichert und rendert die Suchergebnisse.
 function renderSearchResults(results) {
     searchResults = results;
     renderPokemonCards(searchResults);
@@ -70,13 +81,13 @@ function renderSearchResults(results) {
         results.length === 0 ? getNoMatchTemplate() : '';
 }
 
-// Setzt die Suche zurück und zeigt die regulär geladenen Pokémon an.
+// Stellt die reguläre Pokémon-Liste wieder her.
 function resetPokemonSearch() {
     searchResults = null;
+    isSearching = false;
     searchFeedbackRef.innerHTML = '';
-
     renderPokemonCards();
-    setLoading(false);
+    updateLoadingUI();
 }
 
 // Gibt die aktuell dargestellte Pokémon-Sammlung zurück.

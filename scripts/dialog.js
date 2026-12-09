@@ -1,4 +1,3 @@
-//Dieser Index bedeutet das zunächst noch kein Pokemon ausgewählt wurde, also der Standard Wert
 let currentPokemonIndex = -1;
 let activeDialogTab = 'about';
 
@@ -9,7 +8,7 @@ const prevButtonRef = document.getElementById('prev-button');
 const nextButtonRef = document.getElementById('next-button');
 const dialogCounterRef = document.getElementById('dialog-counter');
 
-// Registriert sämtliche EventListener für die Dialogsteuerung.
+// Registriert die EventListener der Dialogsteuerung.
 function initPokemonDialog() {
     pokemonListRef.addEventListener('click', openPokemonDialog);
     closeDialogButtonRef.addEventListener('click', closePokemonDialog);
@@ -19,10 +18,10 @@ function initPokemonDialog() {
     pokemonDialogRef.addEventListener('click', handleDialogBackdropClick);
 }
 
-// Ermittelt das angeklickte Pokémon innerhalb der aktuellen Ansicht.
+// Öffnet den Dialog des ausgewählten Pokémon.
 function openPokemonDialog(event) {
     const cardRef = event.target.closest('[data-id="card"]');
-    if (!cardRef || isLoading) return;
+    if (!cardRef || isLoading || isSearching) return;
 
     const pokemonId = Number(cardRef.dataset.pokemonId);
     currentPokemonIndex = getVisiblePokemons().findIndex(
@@ -34,7 +33,7 @@ function openPokemonDialog(event) {
     pokemonDialogRef.showModal();
 }
 
-// Rendert das aktuell ausgewählte Pokémon innerhalb des Dialogs.
+// Rendert das aktuell ausgewählte Pokémon.
 function renderPokemonDialog() {
     const visiblePokemons = getVisiblePokemons();
     const pokemon = visiblePokemons[currentPokemonIndex];
@@ -49,7 +48,7 @@ function renderPokemonDialog() {
     renderDialogTab();
 }
 
-// Navigiert zwischen den Pokémon der aktuell dargestellten Sammlung.
+// Navigiert zwischen den aktuell dargestellten Pokémon.
 function changeDialogPokemon(direction) {
     const visiblePokemons = getVisiblePokemons();
     if (!pokemonDialogRef.open || visiblePokemons.length === 0) return;
@@ -66,15 +65,14 @@ function closePokemonDialog() {
     pokemonDialogRef.close();
 }
 
-
-// Schließt den Dialog bei einem Klick außerhalb der Pokémon-Karte.
+// Schließt den Dialog bei einem Klick auf den Hintergrund.
 function handleDialogBackdropClick(event) {
     if (event.target === pokemonDialogRef) {
         closePokemonDialog();
     }
 }
 
-// Ermittelt den ausgewählten Dialogbereich anhand des data-tab-Attributs.
+// Wechselt den aktiven Dialogbereich.
 function handleDialogTabClick(event) {
     const tabRef = event.target.closest('[data-tab]');
     if (!tabRef || activeDialogTab === tabRef.dataset.tab) return;
@@ -83,7 +81,7 @@ function handleDialogTabClick(event) {
     renderDialogTab();
 }
 
-// Aktualisiert den Zustand sämtlicher Tab-Buttons.
+// Aktualisiert die Zustände der Tab-Buttons.
 function updateDialogTabs() {
     const tabs = dialogContentRef.querySelectorAll('[data-tab]');
 
@@ -93,7 +91,7 @@ function updateDialogTabs() {
     }
 }
 
-// Rendert den aktiven Dialogbereich und lädt bei Bedarf die Evolution.
+// Rendert den aktiven Dialogbereich.
 function renderDialogTab() {
     const pokemon = getVisiblePokemons()[currentPokemonIndex];
     const tabContentRef = document.getElementById('dialog-tab-content');
@@ -106,7 +104,7 @@ function renderDialogTab() {
     }
 }
 
-// Lädt und rendert die Entwicklungskette ausschließlich bei Bedarf.
+// Lädt und rendert die Entwicklungskette bei Bedarf.
 async function renderEvolutionTab(pokemon, tabContentRef) {
     const loadingRef = tabContentRef.querySelector('.evolution-loading');
     try {

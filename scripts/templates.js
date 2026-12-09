@@ -1,47 +1,33 @@
-// Gibt das offizielle Pokémon-Bild zurück.
-// Falls kein Artwork verfügbar ist, wird ein alternatives Bild verwendet.
-function getPokemonCardImage(pokemon) {
-    return pokemon.sprites.other['official-artwork'].front_default
-        || pokemon.sprites.front_default
-        || './assets/icons/pokeball.svg';
+// Erstellt das Template eines Pokémon-Typs.
+function getPokemonTypeTemplate(entry) {
+    return /*html*/`
+        <span class="pokemon-type">${entry.type.name}</span>
+    `;
 }
 
-// Erstellt die HTML-Elemente für alle Typen eines Pokémon.
-function getPokemonTypesTemplate(pokemon) {
-    let typesHtml = '';
-
-    for (const entry of pokemon.types) {
-        typesHtml += /*html*/`
-            <span class="pokemon-type">${entry.type.name}</span>
-        `;
-    }
-
-    return typesHtml;
-}
-
-// Erstellt das HTML-Template einer einzelnen Pokémon-Karte.
+// Erstellt das Template einer Pokémon-Karte.
 function getPokemonCardTemplate(pokemon) {
     return /*html*/`
         <li>
             <button type="button" class="pokemon-card" data-id="card"
                 data-pokemon-id="${pokemon.id}" data-type="${pokemon.types[0].type.name}" aria-label="View ${pokemon.name}">
-                <span class="pokemon-id">#${String(pokemon.id).padStart(3, '0')}</span>
+                <span class="pokemon-id">#${formatPokemonId(pokemon.id)}</span>
                 <span class="pokemon-name">${pokemon.name}</span>
                 <span class="pokemon-card-content">
-                    <span class="pokemon-types">${getPokemonTypesTemplate(pokemon)}</span>
+                    <span class="pokemon-types">${getPokemonTypesHtml(pokemon)}</span>
                     <img data-id="card-image" src="${getPokemonCardImage(pokemon)}" alt="">
                 </span>
             </button>
         </li>`;
 }
 
-// Erstellt das HTML-Template der Pokémon-Detailansicht.
+// Erstellt das Template der Pokémon-Detailansicht.
 function getPokemonDialogTemplate(pokemon) {
     return /*html*/`
         <div class="dialog-hero">
-            <span class="dialog-pokemon-id">#${String(pokemon.id).padStart(3, '0')}</span>
+            <span class="dialog-pokemon-id">#${formatPokemonId(pokemon.id)}</span>
             <h2 class="dialog-pokemon-name">${pokemon.name}</h2>
-            <div class="pokemon-types">${getPokemonTypesTemplate(pokemon)}</div>
+            <div class="pokemon-types">${getPokemonTypesHtml(pokemon)}</div>
             <img class="dialog-pokemon-image" data-id="dialog-image"
                 src="${getPokemonDialogImage(pokemon)}" alt="${pokemon.name}">
         </div>
@@ -51,42 +37,26 @@ function getPokemonDialogTemplate(pokemon) {
         </section>`;
 }
 
-// Gibt das animierte Pokémon-Bild oder ein statisches Ersatzbild zurück.
-function getPokemonDialogImage(pokemon) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        return getPokemonCardImage(pokemon);
-    }
-
-    return pokemon.sprites.other?.showdown?.front_default
-        || getPokemonCardImage(pokemon);
+// Erstellt das Template eines einzelnen Basiswerts.
+function getPokemonStatTemplate(entry) {
+    return /*html*/`
+        <div class="pokemon-stat">
+            <span>${formatStatName(entry.stat.name)}</span>
+            <span>${entry.base_stat}</span>
+            <progress value="${entry.base_stat}" max="255"
+                aria-label="${entry.stat.name}"></progress>
+        </div>`;
 }
 
-// Erstellt die HTML-Elemente für sämtliche Basiswerte eines Pokémon.
-function getPokemonStatsTemplate(pokemon) {
-    let statsHtml = '';
-
-    for (const entry of pokemon.stats) {
-        statsHtml += /*html*/`
-            <div class="pokemon-stat">
-                <span>${entry.stat.name.replaceAll('-', ' ')}</span>
-                <span>${entry.base_stat}</span>
-                <progress value="${entry.base_stat}" max="255"
-                    aria-label="${entry.stat.name}"></progress>
-            </div>`;
-    }
-    return statsHtml;
-}
-
-// Erstellt die Meldung für eine erfolglose Pokémon-Suche.
+// Erstellt die Meldung für eine erfolglose Suche.
 function getNoMatchTemplate() {
     return /*html*/`
         <p class="not-found" data-id="not-found">
             No match found.
-        </p>
-    `;
+        </p>`;
 }
 
-// Erstellt die Navigation zwischen den verschiedenen Dialogbereichen.
+// Erstellt die Navigation der Dialogbereiche.
 function getDialogTabsTemplate() {
     return /*html*/`
         <div class="dialog-tabs" role="group" aria-label="Pokémon information">
@@ -97,14 +67,7 @@ function getDialogTabsTemplate() {
         </div>`;
 }
 
-// Gibt die Fähigkeiten des Pokémon als formatierten String zurück.
-function getPokemonAbilities(pokemon) {
-    return pokemon.abilities
-        .map(entry => entry.ability.name.replaceAll('-', ' '))
-        .join(', ');
-}
-
-// Erstellt die allgemeinen Informationen des Pokémon.
+// Erstellt das Template der allgemeinen Pokémon-Informationen.
 function getPokemonAboutTemplate(pokemon) {
     return /*html*/`
         <dl class="pokemon-about">
@@ -119,13 +82,7 @@ function getPokemonAboutTemplate(pokemon) {
         </dl>`;
 }
 
-// Gibt das Shiny-Bild des Pokémon zurück, sofern vorhanden.
-function getPokemonShinyImage(pokemon) {
-    return pokemon.sprites.other?.['official-artwork']?.front_shiny
-        || pokemon.sprites.front_shiny;
-}
-
-// Erstellt den Vergleich zwischen normalem und Shiny-Pokémon.
+// Erstellt den Normal- und Shiny-Vergleich.
 function getPokemonShinyTemplate(pokemon) {
     const shinyImage = getPokemonShinyImage(pokemon);
     return /*html*/`
@@ -141,23 +98,21 @@ function getPokemonShinyTemplate(pokemon) {
         </div>`;
 }
 
-// Erstellt das Template eines Pokémon innerhalb des Entwicklungsbaums.
+// Erstellt das Template einer Entwicklungsstufe.
 function getEvolutionNodeTemplate(node) {
-    const children = node.evolutions.map(getEvolutionNodeTemplate).join('');
-    const image = node.pokemon ? getPokemonCardImage(node.pokemon) : './assets/icons/pokeball.svg';
+    const children = getEvolutionChildrenHtml(node);
 
     return /*html*/`
         <li class="evolution-node">
             <figure>
-                <img src="${image}" alt="${node.name}">
+                <img src="${getEvolutionImage(node)}" alt="${node.name}">
                 <figcaption>${node.name}</figcaption>
             </figure>
             ${children ? `<ul>${children}</ul>` : ''}
         </li>`;
 }
 
-
-// Erstellt den vollständigen Entwicklungsbaum.
+// Erstellt das Template des Entwicklungsbaums.
 function getEvolutionTemplate(evolution) {
     if (!evolution) return '<p>No evolution data available.</p>';
 
@@ -167,13 +122,13 @@ function getEvolutionTemplate(evolution) {
         </ul>`;
 }
 
-// Gibt den HTML-Inhalt des ausgewählten Dialogbereichs zurück.
+// Gibt das Template des aktiven Dialogbereichs zurück.
 function getDialogTabTemplate(pokemon, tab) {
     switch (tab) {
         case 'about':
             return getPokemonAboutTemplate(pokemon);
         case 'stats':
-            return getPokemonStatsTemplate(pokemon);
+            return getPokemonStatsHtml(pokemon);
         case 'shiny':
             return getPokemonShinyTemplate(pokemon);
         case 'evolution':

@@ -143,9 +143,8 @@ header {
 .search-form {
     display: flex;
     align-items: center;
-    gap: 12px;
     width: 100%;
-    max-width: 448px;
+    max-width: 360px;
 }
 
 .search-form > input {
