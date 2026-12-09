@@ -18,21 +18,25 @@ async function init() {
     await loadMorePokemons();
 }
 
-// Aktualisiert den Loading-Zustand und die dazugehörigen DOM-Elemente.
+// Aktualisiert den regulären Ladezustand.
 function setLoading(loading) {
     isLoading = loading;
-    loadingScreenRef.hidden = !loading;
-    loadMoreButtonRef.disabled = loading || !hasMore;
-
-    loadMoreButtonRef.hidden = searchResults !== null;
-
-    searchInputRef.disabled = loading;
-    updateSearchButton();
+    updateLoadingUI();
 }
 
-// Lädt weitere Pokémon und aktualisiert anschließend die Listenansicht.
+// Aktualisiert die Oberfläche anhand der Lade- und Suchzustände.
+function updateLoadingUI() {
+    const busy = isLoading || isSearching;
+
+    loadingScreenRef.hidden = !busy;
+    loadMoreButtonRef.disabled = busy || !hasMore;
+    loadMoreButtonRef.hidden = searchResults !== null;
+    searchInputRef.disabled = isLoading;
+}
+
+// Lädt weitere Pokémon und aktualisiert die Listenansicht.
 async function loadMorePokemons() {
-    if (isLoading || !hasMore || searchResults !== null) return;
+    if (isLoading || isSearching || !hasMore || searchResults !== null) return;
     setLoading(true);
     searchFeedbackRef.textContent = '';
     try {
@@ -46,21 +50,16 @@ async function loadMorePokemons() {
     }
 }
 
-// Lädt weitere Pokémon und speichert diese im globalen Array.
+// Lädt und speichert den nächsten Pokémon-Block.
 async function loadPokemonBatch() {
     const batch = await fetchPokemonBatch(offset);
 
     pokemons.push(...batch.pokemons);
-
-    // Erhöht den Offset um die Anzahl der neu geladenen Pokémon,
-    // damit diese bei der nächsten API-Abfrage übersprungen werden.
     offset += batch.pokemons.length;
-
-    // Aktualisiert den Zustand, ob weitere Pokémon verfügbar sind.
     hasMore = batch.hasMore;
 }
 
-// Rendert alle übergebenen Pokémon mithilfe der HTML-Templates.
+// Rendert die übergebene Pokémon-Sammlung.
 function renderPokemonCards(pokemonCollection = pokemons) {
     let cardsHtml = '';
 
@@ -71,7 +70,5 @@ function renderPokemonCards(pokemonCollection = pokemons) {
     pokemonListRef.innerHTML = cardsHtml;
 }
 
-
-
-// Initialisiert den Pokédex, sobald der DOM vollständig aufgebaut ist.
+// Initialisiert den Pokédex nach dem Aufbau des DOM.
 document.addEventListener('DOMContentLoaded', init);

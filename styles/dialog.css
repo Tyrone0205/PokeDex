@@ -6,6 +6,7 @@
     padding: 0;
 
     width: 440px;
+    height: 820px;
     max-width: calc(100% - 32px);
     max-height: 90dvh;
 
@@ -35,11 +36,12 @@ html:has(.pokemon-dialog[open]) {
     overflow: hidden;
 }
 
-/* Scrollbarer Dialog-Inhalt */
+/* Scrollbarer Dialog-Inhalt -> stable sorgt dafür das der Platz für die Scrollbar - reserviert wird */
 .dialog-content {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    scrollbar-gutter: stable;
 }
 
 /* Scrollbar */
