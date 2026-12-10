@@ -293,3 +293,14 @@ footer {
     text-align: center;
     color: var(--text-secondary);
 }
+
+.footer-imprint-link {
+    font-size: 16px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 200ms;
+}
+
+.footer-imprint-link:hover {
+    color: var(--accent-color);
+}
