@@ -1,0 +1,178 @@
+/* Header */
+.imprint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.imprint-header .header-logo > span {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.imprint-back-link {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 200ms;
+}
+
+.imprint-back-link:hover {
+    color: var(--accent-color);
+}
+
+
+/* Main Content */
+.imprint-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    max-width: 900px;
+    padding: 48px 24px;
+    margin: 0 auto;
+}
+
+
+/* Headline */
+.imprint-headline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.imprint-headline > h1 {
+    font-size: 40px;
+    color: var(--text-primary);
+}
+
+.imprint-headline > p {
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+
+/* Imprint Card */
+.imprint-card {
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.imprint-card > section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 0;
+}
+
+.imprint-card > section:first-child {
+    padding-top: 0;
+}
+
+.imprint-card > section:last-child {
+    padding-bottom: 0;
+}
+
+.imprint-card > section + section {
+    border-top: 1px solid var(--border-color);
+}
+
+.imprint-card h2 {
+    font-size: 24px;
+    color: var(--text-primary);
+}
+
+.imprint-card p,
+.imprint-card address {
+    font-size: 16px;
+    font-style: normal;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+
+/* Links */
+.imprint-card a {
+    color: var(--accent-color);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 200ms;
+}
+
+.imprint-card a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+.imprint-footer-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 200ms;
+}
+
+.imprint-footer-link:hover {
+    color: var(--accent-color);
+}
+
+
+/* Tablet */
+@media (min-width: 786px) and (max-width: 1220px) {
+    .imprint-content {
+        padding: 40px 32px;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 785px) {
+    .imprint-content {
+        padding: 32px 16px;
+        gap: 24px;
+    }
+
+    .imprint-headline > h1 {
+        font-size: 32px;
+    }
+
+    .imprint-card {
+        padding: 24px;
+    }
+
+    .imprint-card h2 {
+        font-size: 22px;
+    }
+}
+
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .imprint-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .imprint-content {
+        padding: 24px 16px;
+    }
+
+    .imprint-headline > h1 {
+        font-size: 28px;
+    }
+
+    .imprint-card {
+        padding: 16px;
+    }
+
+    .imprint-card h2 {
+        font-size: 20px;
+    }
+}
